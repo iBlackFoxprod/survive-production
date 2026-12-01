@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1200px; padding: 40px; }
+  .body { padding: 26px 30px 30px; font-family: var(--mono); font-size: 15px; line-height: 1.95; }
+  .prompt { color: var(--muted); margin-bottom: 14px; }
+  .prompt b { color: var(--green); font-weight: 600; }
+  .suite { color: var(--blue); margin-top: 14px; font-weight: 600; }
+  .row { display: grid; grid-template-columns: 22px 92px 1fr auto; align-items: center; gap: 10px; }
+  .ok { color: var(--green); }
+  .t { color: var(--ink); }
+  .note { color: var(--muted); }
+  .note.bad { color: var(--red); }
+  .foot { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; gap: 28px; }
+  .foot b { color: var(--green); }
+  .foot span { color: var(--soft); }
+</style></head>
+<body>
+<div class="window">
+  <div class="bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><span class="title">survive-production · npm test</span></div>
+  <div class="body">
+    <div class="prompt"><b>$</b> npm test</div>
+
+    <div class="suite">idempotency · a retried payment request</div>
+    <div class="row"><span class="ok">✓</span><span class="tag broken">BROKEN</span><span class="t">a client retry charges the customer twice</span><span class="note bad">998.00 for a 499.00 order</span></div>
+    <div class="row"><span class="ok">✓</span><span class="tag fixed">FIXED</span><span class="t">overlapping requests with the same key charge exactly once</span><span class="note"></span></div>
+
+    <div class="suite">concurrency-and-transactions · the last item in stock</div>
+    <div class="row"><span class="ok">✓</span><span class="tag broken">BROKEN</span><span class="t">two simultaneous buyers both get the last sneaker</span><span class="note bad">sold 2, had 1</span></div>
+    <div class="row"><span class="ok">✓</span><span class="tag fixed">FIXED</span><span class="t">holds under a burst of 20 concurrent buyers</span><span class="note"></span></div>
+
+    <div class="suite">money-and-numbers · totals, tax and splitting</div>
+    <div class="row"><span class="ok">✓</span><span class="tag broken">BROKEN</span><span class="t">three items at 0.10 with 20% tax is not 0.36</span><span class="note bad">0.36000000000000004</span></div>
+    <div class="row"><span class="ok">✓</span><span class="tag fixed">FIXED</span><span class="t">splitting always adds back up to the exact amount</span><span class="note"></span></div>
+
+    <div class="suite">safe-migrations · renaming a column during a rolling deploy</div>
+    <div class="row"><span class="ok">✓</span><span class="tag broken">BROKEN</span><span class="t">a direct rename breaks the v1 servers still running</span><span class="note bad">column "name" does not exist</span></div>
+    <div class="row"><span class="ok">✓</span><span class="tag fixed">FIXED</span><span class="t">expand/contract keeps every live version working</span><span class="note"></span></div>
+
+    <div class="suite">external-calls · a slow or flaky third-party API</div>
+    <div class="row"><span class="ok">✓</span><span class="tag broken">BROKEN</span><span class="t">when the upstream hangs, the caller hangs with it</span><span class="note bad">still waiting…</span></div>
+    <div class="row"><span class="ok">✓</span><span class="tag fixed">FIXED</span><span class="t">a hung upstream fails fast within the retry budget</span><span class="note"></span></div>
+
+    <div class="suite">data-modeling-review · invariants the database should enforce</div>
+    <div class="row"><span class="ok">✓</span><span class="tag broken">BROKEN</span><span class="t">the database silently accepts every kind of bad data</span><span class="note bad">duplicates, orphans, -2 qty</span></div>
+    <div class="row"><span class="ok">✓</span><span class="tag fixed">FIXED</span><span class="t">each invariant is enforced by the schema</span><span class="note"></span></div>
+
+    <div class="foot"><b>Test Files 6 passed · Tests 29 passed</b><span>real PostgreSQL in-process (PGlite)</span><span>no Docker · no API keys</span></div>
+  </div>
+</div>
+</body></html>

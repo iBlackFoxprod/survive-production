@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1200px; padding: 40px; }
+  .flow { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr; align-items: stretch; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .n { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .12em; }
+  .h { font-size: 18px; font-weight: 700; margin: 8px 0 8px; }
+  .p { font-size: 14px; color: var(--soft); line-height: 1.45; }
+  .code { margin-top: 12px; font-family: var(--mono); font-size: 12.5px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; line-height: 1.6; color: var(--soft); }
+  .arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px; }
+  .r { color: var(--red); } .g { color: var(--green); } .a { color: var(--amber); } .b { color: var(--blue); }
+</style></head>
+<body>
+<div class="flow">
+  <div class="step"><div class="n">01 · TRIGGER</div><div class="h">You ask for a feature</div><div class="p">"Add a checkout endpoint." The skill's description matches, so the agent loads it.</div><div class="code"><span class="b">skill</span> idempotency<br><span class="b">skill</span> money-and-numbers</div></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">02 · CHECK</div><div class="h">The checklist runs</div><div class="p">Concrete, checkable rules, not "consider scalability".</div><div class="code"><span class="a">?</span> retried twice<br><span class="a">?</span> run concurrently<br><span class="a">?</span> amounts in cents</div></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">03 · PROVE</div><div class="h">The bug is reproduced</div><div class="p">The agent writes the test that fails <i>before</i> fixing anything.</div><div class="code"><span class="r">✗</span> charged 2 times<br>&nbsp;&nbsp;expected 1</div></div>
+  <div class="arrow">→</div>
+  <div class="step"><div class="n">04 · FIX</div><div class="h">The pattern is applied</div><div class="p">The smallest correct change, enforced by the database where possible.</div><div class="code"><span class="g">✓</span> charged 1 time<br><span class="g">✓</span> retry → same result</div></div>
+</div>
+</body></html>

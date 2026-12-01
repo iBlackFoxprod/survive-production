@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1200px; padding: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; position: relative; overflow: hidden; }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+  .ico { font-size: 26px; }
+  .name { font-family: var(--mono); font-size: 16px; font-weight: 700; margin: 12px 0 8px; color: var(--ink); }
+  .fail { font-size: 14.5px; color: var(--soft); line-height: 1.45; min-height: 42px; }
+  .fix { margin-top: 14px; font-family: var(--mono); font-size: 12.5px; color: var(--c); background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .wide { grid-column: span 3; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; }
+  .wide .fail { min-height: 0; }
+  .wide .name { margin: 0 0 4px; }
+</style></head>
+<body>
+<div class="grid">
+  <div class="card" style="--c:#3ddc97"><div class="ico">🔁</div><div class="name">idempotency</div><div class="fail">Retries, double-clicks and duplicate webhooks charge or create twice.</div><div class="fix">INSERT … ON CONFLICT DO NOTHING</div></div>
+  <div class="card" style="--c:#ffb547"><div class="ico">🪙</div><div class="name">money-and-numbers</div><div class="fail">Float drift, lost cents, inconsistent tax, LLMs doing arithmetic.</div><div class="fix">integer cents · basis points</div></div>
+  <div class="card" style="--c:#ff5d6c"><div class="ico">⚡</div><div class="name">concurrency-and-transactions</div><div class="fail">Overselling, lost updates, double-booking, half-finished writes.</div><div class="fix">UPDATE … WHERE stock &gt;= $1</div></div>
+  <div class="card" style="--c:#6aa7ff"><div class="ico">🧱</div><div class="name">safe-migrations</div><div class="fail">Schema changes that break the running app mid-deploy.</div><div class="fix">expand → migrate → contract</div></div>
+  <div class="card" style="--c:#c792ea"><div class="ico">🌐</div><div class="name">external-calls</div><div class="fail">No timeouts, retry storms, one slow API taking you down.</div><div class="fix">timeout · backoff + jitter · budget</div></div>
+  <div class="card" style="--c:#4dd0e1"><div class="ico">🗄️</div><div class="name">data-modeling-review</div><div class="fail">Schemas that accept duplicates, negatives, orphans and typos.</div><div class="fix">UNIQUE · CHECK · FOREIGN KEY</div></div>
+  <div class="card wide" style="--c:#e8edf5"><div class="ico">🛡️</div><div><div class="name">production-readiness-review</div><div class="fail">Runs every lens above on a diff and reports what will break, the fix, and the test that proves it.</div></div><div class="fix">Verdict: ship · ship after fixes · not ready</div></div>
+</div>
+</body></html>
