@@ -1,0 +1,14 @@
+{
+  "name": "survive-production",
+  "owner": {
+    "name": "Ali Bouzid",
+    "url": "https://github.com/iBlackFoxprod"
+  },
+  "plugins": [
+    {
+      "name": "survive-production",
+      "source": "./",
+      "description": "Skills that make your coding agent catch the bugs that only show up in production."
+    }
+  ]
+}
